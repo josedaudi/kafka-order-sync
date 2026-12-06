@@ -109,7 +109,16 @@ class OrderSyncConsumerService:
                     self._completed[key] = {o for o in done if o > contiguous}
                     self._committed[key] = contiguous
 
-                    
+                    offsets_to_commit.append(
+                        TopicPartition(topic, partition, contiguous + 1)
+                    )
+        if offsets_to_commit:
+            try:
+                self.consumer.commit(offsets=offsets_to_commit, asynchronous=not synchronous)
+            except KafkaException as exc:
+                self.logger.warning("Failed to commit safe offsets %s: %s", offsets_to_commit, exc)
+
+
 
     def _get_thread_rate_limiter(self) -> TokenBucketRateLimiter:
         """
