@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: kafka-order-sync
+Version: 0.1.0
+Summary: Realistic Kafka Order-Sync Consumer benchmark with intentional distributed systems failure modes
+Requires-Python: >=3.12
+Requires-Dist: confluent-kafka>=2.5.3
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: uvicorn[standard]>=0.30.6
+Requires-Dist: httpx>=0.27.2
+Requires-Dist: pydantic>=2.9.0
+Requires-Dist: pydantic-settings>=2.5.2
+Provides-Extra: dev
+Requires-Dist: pytest>=8.3.3; extra == "dev"

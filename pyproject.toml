@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kafka-order-sync"
+version = "0.1.0"
+description = "Realistic Kafka Order-Sync Consumer benchmark with intentional distributed systems failure modes"
+requires-python = ">=3.12"
+dependencies = [
+    "confluent-kafka>=2.5.3",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.6",
+    "httpx>=0.27.2",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.3",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["config*", "producer*", "consumer*", "partner_api*"]
+exclude = ["tests*", "docs*"]
